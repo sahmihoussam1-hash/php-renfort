@@ -32,32 +32,76 @@ function validerVelo(array $data): array
 $modele = '';
 $reference = '';
 $prixJour = '';
+$erreurs = [];
 $estEnvoye = false;
+$estValide = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $estEnvoye = true;
-    $modele = $_POST['modele'] ?? '';
-    $reference = $_POST['reference'] ?? '';
-    $prixJour = $_POST['prix_jour'] ?? '';
+
+    $modele = trim($_POST['modele'] ?? '');
+    $reference = trim($_POST['reference'] ?? '');
+    $prixJour = trim($_POST['prix_jour'] ?? '');
+
+    $erreurs = validerVelo($_POST);
+    $estValide = count($erreurs) === 0;
 }
 ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Atelier B - Étape 2</title>
+    <title>Atelier B - Étape 3</title>
 </head>
 <body>
     <h1>Atelier B : Formulaire vélo</h1>
 
+    <?php if ($estEnvoye && !empty($erreurs)): ?>
+        <ul>
+            <?php foreach ($erreurs as $erreur): ?>
+                <li><?= htmlspecialchars($erreur, ENT_QUOTES, 'UTF-8') ?></li>
+            <?php endforeach; ?>
+        </ul>
+    <?php elseif ($estValide): ?>
+        <p>Vélo valide</p>
+    <?php endif; ?>
+
     <form method="post" action="">
-        <input type="text" name="modele" placeholder="Modèle">
-        <input type="text" name="reference" placeholder="Référence">
-        <input type="text" name="prix_jour" placeholder="Prix jour">
+        <div>
+            <label for="modele">Modèle :</label>
+            <input
+                type="text"
+                id="modele"
+                name="modele"
+                value="<?= htmlspecialchars($modele, ENT_QUOTES, 'UTF-8') ?>"
+            >
+        </div>
+
+        <div>
+            <label for="reference">Référence :</label>
+            <input
+                type="text"
+                id="reference"
+                name="reference"
+                value="<?= htmlspecialchars($reference, ENT_QUOTES, 'UTF-8') ?>"
+            >
+        </div>
+
+        <div>
+            <label for="prix_jour">Prix par jour :</label>
+            <input
+                type="text"
+                id="prix_jour"
+                name="prix_jour"
+                value="<?= htmlspecialchars($prixJour, ENT_QUOTES, 'UTF-8') ?>"
+            >
+        </div>
+
         <button type="submit">Envoyer</button>
     </form>
 
     <?php if ($estEnvoye): ?>
+        <h2>Valeurs envoyées</h2>
         <p>Modèle : <?= htmlspecialchars($modele, ENT_QUOTES, 'UTF-8') ?></p>
         <p>Référence : <?= htmlspecialchars($reference, ENT_QUOTES, 'UTF-8') ?></p>
         <p>Prix jour : <?= htmlspecialchars($prixJour, ENT_QUOTES, 'UTF-8') ?></p>

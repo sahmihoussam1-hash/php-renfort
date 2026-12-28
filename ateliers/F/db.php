@@ -8,5 +8,12 @@ function db(): PDO
         PDO::ATTR_EMULATE_PREPARES   => false,
     ];
 
-    return new PDO($dsn, 'root', '', $options);
+    try {
+        return new PDO($dsn, 'root', '', $options);
+    } catch (PDOException $e) {
+        error_log('Erreur connexion PDO : ' . $e->getMessage());
+        http_response_code(503);
+        echo 'Service indisponible';
+        exit;
+    }
 }

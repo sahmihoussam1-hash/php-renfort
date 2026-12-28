@@ -1,4 +1,34 @@
 <?php
+ini_set('display_errors', '1');
+error_reporting(E_ALL);
+
+function validerVelo(array $data): array
+{
+    $erreurs = [];
+
+    $modele = trim($data['modele'] ?? '');
+    $reference = trim($data['reference'] ?? '');
+    $prixRaw = trim($data['prix_jour'] ?? '');
+
+    $longueur = mb_strlen($modele, 'UTF-8');
+    if ($longueur < 2 || $longueur > 40) {
+        $erreurs[] = 'Le modèle doit contenir entre 2 et 40 caractères.';
+    }
+
+    if (!preg_match('/^VEL-\d{3}$/', $reference)) {
+        $erreurs[] = 'La référence doit suivre le format VEL-000.';
+    }
+
+    $prix = filter_var($prixRaw, FILTER_VALIDATE_INT, [
+        'options' => ['min_range' => 1000, 'max_range' => 50000],
+    ]);
+    if ($prix === false) {
+        $erreurs[] = 'Le prix doit être un entier entre 1000 et 50000.';
+    }
+
+    return $erreurs;
+}
+
 $modele = '';
 $reference = '';
 $prixJour = '';
@@ -15,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Atelier B - Étape 1</title>
+    <title>Atelier B - Étape 2</title>
 </head>
 <body>
     <h1>Atelier B : Formulaire vélo</h1>

@@ -44,5 +44,5 @@ $locations = $pdo->query($sql)->fetchAll();
         <?php endforeach; ?>
     </ul>
 </body>
-
+<!-- // -->
 </html>

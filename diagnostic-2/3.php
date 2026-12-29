@@ -1,18 +1,21 @@
 <?php
+
 declare(strict_types=1);
 
 $nom = '';
-
+// 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nom = trim((string) ($_POST['nom'] ?? ''));
 }
 ?>
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <title>Diagnostic 2 - Test 3</title>
 </head>
+
 <body>
     <form method="post" action="">
         <label for="nom">Nom :</label>
@@ -24,4 +27,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <p>Bonjour <?= htmlspecialchars($nom, ENT_QUOTES, 'UTF-8') ?></p>
     <?php endif; ?>
 </body>
+
 </html>

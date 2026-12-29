@@ -25,6 +25,7 @@ $accessoires = $pdo->query(
                 <th>Nom</th>
                 <th>Prix / jour</th>
                 <th>Stock</th>
+                <th>Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -38,6 +39,13 @@ $accessoires = $pdo->query(
                         <?php else: ?>
                             <?= e((string) (int) $item['stock']) ?>
                         <?php endif; ?>
+                    </td>
+                    <td>
+                        <a href="modifier.php?id=<?= (int) $item['id'] ?>">Modifier</a>
+                        <form method="post" action="supprimer.php" style="display:inline;">
+                            <input type="hidden" name="id" value="<?= (int) $item['id'] ?>">
+                            <button type="submit">Supprimer</button>
+                        </form>
                     </td>
                 </tr>
             <?php endforeach; ?>
